@@ -15,11 +15,14 @@ class Dashboard(BaseHTTPRequestHandler):
     def do_GET(self):
         """The browser wants to see the dashboard page."""
         page = report.build_html(live=True, blocked=guard.blocked_list()).encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(page)))
-        self.end_headers()
-        self.wfile.write(page)
+        try:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # the browser closed or refreshed the page before it was sent - not a problem
 
     def do_POST(self):
         """The Unblock button sends the IP address here."""

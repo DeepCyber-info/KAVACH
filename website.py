@@ -45,11 +45,14 @@ class DemoShop(BaseHTTPRequestHandler):
         """Build a full web page around 'content' and send it. status 200 = OK."""
         page = f"<!DOCTYPE html><html><head><title>{title}</title>{STYLE}</head><body>{MENU}{content}</body></html>"
         data = page.encode()
-        self.send_response(status)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # the visitor left before the page was sent (e.g. a scanner or a refresh) - not a problem
 
     def security_layer(self, form_text=""):
         """KAVACH's security layer. Returns True if this request was an attack (now blocked)."""
