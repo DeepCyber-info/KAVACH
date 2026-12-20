@@ -1,6 +1,5 @@
 @echo off
 title Undo KAVACH
-REM ==================================================================
 REM  Undo KAVACH - just double-click this file.
 REM  It asks Windows for administrator rights (KAVACH needs them to
 REM  change Windows Firewall), then removes all KAVACH firewall rules
@@ -11,7 +10,6 @@ REM  - Lines starting with REM are comments: Windows ignores them.
 REM  - "@echo off" stops Windows printing every command on the screen.
 REM  - %errorlevel% is the result of the last command: 0 = it worked.
 REM  - %~f0 is the full path of THIS file; %~dp0 is the folder it is in.
-REM ==================================================================
 
 REM 1. Ask for administrator rights if we do not have them yet.
 REM    "net session" only works for an administrator. If it fails

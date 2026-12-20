@@ -1,62 +1,58 @@
 # KAVACH
 
-KAVACH ("armour") is a simple Python security tool for Kali.
-Nmap, Nessus and OpenVAS only **find** problems. KAVACH **finds, fixes, proves the fix and guards live**.
+KAVACH is a (kali/windows) python package which does a little more than scan. Having identified a set of vulnerabilities using, e.g. nmap, it will attempt to mitigate these, re-scan and determine the improvement in the vulnerability 'score'. It will then continue to monitor the environment in real-time for security-related events (such as port scans etc) and attempted 'exploits' (e.g. Password guessing).
 
-| Step | What it does | Files |
-|---|---|---|
-| 1. Find machines and scan ports | Finds every machine on the network, scans its ports, and compares with the last scan (change alerts) | `network.py`, `scanner.py`, `changes.py` |
-| 2. Find vulnerabilities + score | Rules, proof checks (SQL injection, XSS, anonymous FTP, Redis with no password) and a score out of 100 | `checker.py` |
-| 3. Fix | Fixes this machine automatically, then scans again to prove each fix worked (score before and after) | `fixer.py` |
-| 4. Report | `results/report.html` | `report.py` |
-| 5. Live guard | Catches port scans, website attacks, password guessing and honeypot visitors, fingerprints the attacker, blocks them for 30 minutes and emails you. Live dashboard at http://127.0.0.1:9090 | `guard.py`, `honeypot.py`, `dashboard.py`, `alert.py` |
+## How it works
 
-| Main + Agents | Each employee PC (Linux or Windows) runs a KAVACH Agent that scans, fixes and guards that PC and sends everything to KAVACH Main. Messages are sealed with a secret key (HMAC). Main raises an alert if an agent goes quiet. | `agent.py`, `receiver.py`, `seal.py` |
+1. **Network scanning** (`network.py`, `scanner.py` and `changes.py`) will identify hosts and the changes in their port(s) over time.
+2. **Vulnerability checking** will apply a range of rules (e.g. To identify SQL injection attacks, unencrypted redis etc.) and assign a score (out of 100) to the environment in `checker.py`.
+3. **Mitigation** of identified issues is performed in `fixer.py` and again the environment is re-scanned to verify that the changes have taken effect.
+4. **Report:** a final report is generated in `results/report.html` by `report.py`.
+5. **Guard:** the guard side runs in `guard.py` and related files to catch attacks then blocks for thirty minutes and emails while the dashboard shows at that local address. A dashboard is also available (on the local machine!) to view this information.
+6. **Agents:** 'Agent' modules will run on each of the machines in the environment and report back to the 'main' module (using hmac signed communications) so the main module is aware if an agent becomes unresponsive.
 
-Other files:
-- `main.py` runs everything (start here)
-- `website.py` is the demo website. It has security holes on purpose.
-- `config.py` holds all the settings
-- `screen.py` prints coloured text
-- `windows.py` holds the Windows versions of the Linux-only parts
-- `Start KAVACH Agent.bat` and `Undo KAVACH.bat` are the double-click files for Windows
+## Layout
 
-It uses only Python's built-in modules, so there is nothing to install.
-
-## Run it (on the defender Kali)
+All code is written in standard python and requires no additional packages. `main.py` is the entry point to the package, the remaining code is in a folder called `kavach` (which also contains a sample 'vulnerable' site, configuration and screen output). The relevant test code and writeup are in separate folders (`tests` and `docs`).
 
 ```
-cd KAVACH
+main.py     entry point
+kavach/     the package: scanner, checker, fixer, guard, agent, demo site, config
+tests/      test code
+docs/       writeup
+```
+
+## Running it
+
+On your (defender) kali box run as sudo and then either view the html report or the (firefox) dashboard. To return the environment to its original state run undo which will remove the firewall changes.
+
+```
 sudo python3 main.py
+sudo python3 main.py undo
 ```
+
 - Report: `results/report.html`
-- Live dashboard: open `http://127.0.0.1:9090` in Firefox on the same Kali
-- Stop: `Ctrl+C`
-- Reset the demo (removes firewall rules, unblocks everyone): `sudo python3 main.py undo`
+- Dashboard: `http://127.0.0.1:9090`
 
-## Run an agent on a Windows 10/11 PC
+## Running an agent
 
-1. Install Python from python.org and tick **"Add python.exe to PATH"** on the first screen.
-2. Copy the same KAVACH folder to the PC.
-3. Double-click **Start KAVACH Agent.bat**, then click **Yes** when Windows asks for admin rights.
-4. The first time, type KAVACH Main's IP address. The agent remembers it.
-5. If Windows asks "Allow access?" for Python, click **Allow**.
+On windows the agent(s) require that python is installed and in the path, and that you run the bat file once as admin, passing the 'main' ip address. On linux you simply run the main file in 'agent' mode (having copied the appropriate folder to the target machine).
 
-To reset: double-click **Undo KAVACH.bat**.
-On Windows, KAVACH uses Windows Firewall (`netsh`) and reads Windows Firewall's log to catch port scans (see `windows.py`).
+```
+sudo python3 main.py agent
+```
 
-## Run an agent on a Linux PC
+You will need to ensure that the key in your configuration matches across all machines or the communications will fail.
 
-1. Copy the same KAVACH folder to the PC.
-2. Run: `sudo python3 main.py agent` and type KAVACH Main's IP the first time.
+## Notes
 
-`AGENT_KEY` in `config.py` must be the same on Main and every agent.
+Several of the attacks listed above will be picked up (nmap scans, repeated bad logins etc) and the honeypot on 23 is effectively neutralized. Probably the most significant feature is the real-time monitoring but you may well overlook the benefit of the automatic mitigation in simply viewing the reports.
 
-## Show live attacks (from Kali-Attacker)
+## Trying the attacks (from the attacker machine)
 
-- **Port scan:** `nmap DEFENDER-IP` (caught as a scan that looks like `nmap -sS`)
+- **Port scan:** `nmap DEFENDER-IP`
 - **Honeypot:** `nc DEFENDER-IP 23`, then type any username
-- **SQL injection:** open `http://DEFENDER-IP:8080/login` in the browser and type `admin' --` as the username
+- **SQL injection:** open `http://DEFENDER-IP:8080/login` and type `admin' --` as the username
 - **XSS:** search for `<script>alert(1)</script>`
 - **Password guessing:** enter a wrong password 5 times
 
