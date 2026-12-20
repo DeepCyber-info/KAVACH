@@ -2,9 +2,8 @@ import ftplib
 import socket
 import urllib.parse
 
-# . = this folder
-from . import config
-from . import scanner
+import config
+import scanner
 
 RISKY_PORTS = {
     21: ("FTP", "High", "FTP sends usernames and passwords as plain text, so anyone on the network can read them."),

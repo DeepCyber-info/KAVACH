@@ -13,11 +13,11 @@ KAVACH is a (kali/windows) python package which does a little more than scan. Ha
 
 ## Layout
 
-All code is written in standard python and requires no additional packages. `main.py` is the entry point to the package, the remaining code is in a folder called `kavach` (which also contains a sample 'vulnerable' site, configuration and screen output). The relevant test code and writeup are in separate folders (`tests` and `docs`).
+All code is written in standard python and requires no additional packages. `main.py` is the entry point, and all the other code files sit next to it in this one folder (including a sample 'vulnerable' site in `website.py`, configuration in `config.py` and screen output in `screen.py`). The relevant test code and writeup are in separate folders (`tests` and `docs`).
 
 ```
 main.py     entry point
-kavach/     the package: scanner, checker, fixer, guard, agent, demo site, config
+*.py        scanner, checker, fixer, guard, agent, demo site, config (all in this folder)
 tests/      test code
 docs/       writeup
 ```

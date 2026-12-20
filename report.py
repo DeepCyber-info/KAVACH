@@ -2,8 +2,7 @@ import html
 import json
 import os
 
-# . = this folder
-from . import config
+import config
 
 
 def save_json(name, data):

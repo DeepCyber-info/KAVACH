@@ -2,10 +2,9 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
-# . = this folder
-from . import config
-from . import guard
-from . import report
+import config
+import guard
+import report
 
 
 class Dashboard(BaseHTTPRequestHandler):

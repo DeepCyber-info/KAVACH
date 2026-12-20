@@ -1,12 +1,11 @@
 import socket
 import threading
 
-# . = this folder
-from . import config
-from . import fixer
-from . import guard
-from . import screen
-from . import windows
+import config
+import fixer
+import guard
+import screen
+import windows
 
 FAKE_GREETINGS = {
     "Telnet": b"\r\nUbuntu 22.04.4 LTS\r\nserver login: ",

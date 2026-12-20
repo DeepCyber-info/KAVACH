@@ -4,9 +4,8 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-# . = this folder
-from . import fixer
-from . import guard
+import fixer
+import guard
 
 DATABASE = sqlite3.connect(":memory:", check_same_thread=False)
 DATABASE.execute("CREATE TABLE users (username TEXT, password TEXT)")

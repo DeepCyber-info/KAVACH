@@ -5,13 +5,12 @@ import time
 from datetime import datetime
 from urllib.parse import unquote_plus
 
-# . = this folder
-from . import alert
-from . import config
-from . import fixer
-from . import report
-from . import screen
-from . import windows
+import alert
+import config
+import fixer
+import report
+import screen
+import windows
 
 
 TRUSTED = set(config.TRUSTED_IPS)

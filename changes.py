@@ -1,10 +1,9 @@
 import json 
 import os # to handle file paths and directories
 
-# . = this folder
-from . import alert
-from . import config
-from . import screen
+import alert
+import config
+import screen
 
 BASELINE_FILE = os.path.join(config.BASE_FOLDER, "baseline.json") #PATH TO THE BASELINE FILE
 

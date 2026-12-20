@@ -2,10 +2,9 @@ import ipaddress
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
-# . = this folder
-from . import config
-from . import scanner
-from . import windows
+import config
+import scanner
+import windows
 
 
 def network_of(my_ip):

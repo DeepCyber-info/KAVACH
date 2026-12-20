@@ -3,8 +3,7 @@ import hmac
 import json
 import time
 
-# . = this folder
-from . import config
+import config
 
 MAX_AGE_SECONDS = 300
 

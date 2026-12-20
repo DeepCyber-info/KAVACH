@@ -2,10 +2,9 @@ import http.client #TO COMMUNICATE WITH OTHER COMPUTERS
 import threading #TO RUN OTHER TASKS IN BACKGROUND TO RUN MULTIPLE TASKS AT ONCE 
 import time #WAIT FOR SOMETIMES
 
-# . = this folder
-from . import config 
-from . import screen
-from . import seal
+import config
+import screen
+import seal
 
 
 def send_to_main(kind, my_ip, data): #KIND MEANS TYPE OF MESSAGE "scan" OR "heartbeat" OR "attack"

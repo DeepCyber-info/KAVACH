@@ -3,13 +3,12 @@ import time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-# . = this folder
-from . import alert
-from . import config
-from . import guard
-from . import report
-from . import screen
-from . import seal
+import alert
+import config
+import guard
+import report
+import screen
+import seal
 
 lock = threading.Lock()
 SILENT_SECONDS = 90

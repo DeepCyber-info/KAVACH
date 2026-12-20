@@ -5,21 +5,21 @@ import sys
 import time
 from datetime import datetime
 
-from kavach import agent
-from kavach import changes
-from kavach import checker
-from kavach import config
-from kavach import dashboard
-from kavach import fixer
-from kavach import guard
-from kavach import honeypot
-from kavach import network
-from kavach import receiver
-from kavach import report
-from kavach import scanner
-from kavach import screen
-from kavach import website
-from kavach import windows
+import agent
+import changes
+import checker
+import config
+import dashboard
+import fixer
+import guard
+import honeypot
+import network
+import receiver
+import report
+import scanner
+import screen
+import website
+import windows
 
 
 def timestamp():

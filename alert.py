@@ -2,9 +2,8 @@ import smtplib #to send email
 import ssl #to secure the email connection
 from email.message import EmailMessage
 
-# . = this folder
-from . import config 
-from . import screen 
+import config
+import screen
 
 
 def email_is_set_up():

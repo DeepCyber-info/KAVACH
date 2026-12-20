@@ -3,10 +3,9 @@ import os
 import shutil
 import subprocess
 
-# . = this folder
-from . import config
-from . import screen
-from . import windows
+import config
+import screen
+import windows
 
 CHAIN = "KAVACH"
 

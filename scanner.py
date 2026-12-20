@@ -5,8 +5,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-# . = this folder
-from . import config
+import config
 
 
 def find_my_ip():
